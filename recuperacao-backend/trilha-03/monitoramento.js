@@ -1,4 +1,4 @@
-let leituras =;
+let leituras =[68, 72, 75, 81, 70, 85, 74, 79];
 let limite = 80;
 
 if (leituras.length === 0) {
