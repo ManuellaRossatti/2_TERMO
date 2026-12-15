@@ -1,0 +1,17 @@
+[
+  {
+    "id": 1,
+    "nome": "Filtro de Oleo",
+    "quantidade": 15
+  },
+  {
+    "id": 2,
+    "nome": "Pastilha de Freio",
+    "quantidade": 18
+  },
+  {
+    "id": 3,
+    "nome": "Vela de Ignicao",
+    "quantidade": 24
+  }
+]
