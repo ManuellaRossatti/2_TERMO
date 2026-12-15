@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestão de Livros</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <strong>Cadastro de Livros</strong>
+    <nav>
+      <a href="#">Alunos</a>
+      <a href="#" class="ativo">Livros</a>
+      <a href="#">Empréstimos</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Cadastrar Novo Livro</h2>
+      <p id="mensagem" class="alerta"></p>
+
+      <form id="form-livro" novalidate>
+        <fieldset class="form-row">
+          <p class="form-group grande">
+            <label for="titulo">Título *</label>
+            <input type="text" id="titulo" name="TITULO" maxlength="150" placeholder="Ex: Dom Casmurro">
+          </p>
+          <p class="form-group">
+            <label for="autor">Autor *</label>
+            <input type="text" id="autor" name="AUTOR" maxlength="120" placeholder="Ex: Machado de Assis">
+          </p>
+        </fieldset>
+
+        <fieldset class="form-row">
+          <p class="form-group">
+            <label for="isbn">ISBN (13 dígitos) *</label>
+            <input type="text" id="isbn" name="ISBN" maxlength="13" placeholder="9788535902778">
+          </p>
+          <p class="form-group">
+            <label for="ano">Ano de Publicação</label>
+            <input type="number" id="ano" name="ANO_PUBLICACAO" placeholder="1899">
+          </p>
+          <p class="form-group">
+            <label for="qtd">Qtd. Disponível</label>
+            <input type="number" id="qtd" name="QUANTIDADE_DISPONIVEL" min="0" value="1">
+          </p>
+        </fieldset>
+
+        <footer class="btn-container">
+          <button type="submit">Salvar Livro</button>
+        </footer>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Livros Cadastrados</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Título</th>
+            <th>Autor</th>
+            <th>ISBN</th>
+            <th>Ano</th>
+            <th>Disponível</th>
+            <th>Ação</th>
+          </tr>
+        </thead>
+        <tbody id="tabela-livros"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById('form-livro');
+    const tabela = document.getElementById('tabela-livros');
+    const alerta = document.getElementById('mensagem');
+
+    function carregarDados() {
+      try {
+        return JSON.parse(localStorage.getItem('biblioteca_livros')) || [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function salvarDados(lista) {
+      try {
+        localStorage.setItem('biblioteca_livros', JSON.stringify(lista));
+      } catch (e) {
+        
+      }
+    }
+
+    let livros = carregarDados();
+
+    function mostrarMensagem(texto, tipo) {
+      alerta.textContent = texto;
+      alerta.className = 'alerta ' + tipo;
+      setTimeout(() => {
+        alerta.className = 'alerta';
+      }, 4000);
+    }
+
+    function renderizarTabela() {
+      tabela.innerHTML = '';
+
+      if (livros.length === 0) {
+        tabela.innerHTML = '<tr><td colspan="7">Nenhum livro cadastrado ainda.</td></tr>';
+        return;
+      }
+
+      livros.forEach((livro) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${livro.ID_LIVRO}</td>
+          <td>${livro.TITULO}</td>
+          <td>${livro.AUTOR}</td>
+          <td>${livro.ISBN}</td>
+          <td>${livro.ANO_PUBLICACAO || '-'}</td>
+          <td>${livro.QUANTIDADE_DISPONIVEL}</td>
+          <td><button type="button" class="btn-excluir" onclick="excluirLivro(${livro.ID_LIVRO})">Excluir</button></td>
+        `;
+        tabela.appendChild(tr);
+      });
+    }
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      const titulo = document.getElementById('titulo').value.trim();
+      const autor = document.getElementById('autor').value.trim();
+      const isbn = document.getElementById('isbn').value.trim();
+      const ano = document.getElementById('ano').value;
+      const qtd = parseInt(document.getElementById('qtd').value, 10) || 0;
+
+      if (!titulo || !autor || !isbn) {
+        mostrarMensagem('Preencha Título, Autor e ISBN!', 'erro');
+        return;
+      }
+
+      if (isbn.length !== 13) {
+        mostrarMensagem('O ISBN precisa ter exatamente 13 caracteres (você digitou ' + isbn.length + ').', 'erro');
+        return;
+      }
+
+      if (livros.some(l => l.ISBN === isbn)) {
+        mostrarMensagem('Erro: Já existe um livro cadastrado com esse ISBN!', 'erro');
+        return;
+      }
+
+      const proximoId = livros.length > 0 ? Math.max(...livros.map(l => l.ID_LIVRO)) + 1 : 1;
+
+      livros.push({
+        ID_LIVRO: proximoId,
+        TITULO: titulo,
+        AUTOR: autor,
+        ISBN: isbn,
+        ANO_PUBLICACAO: ano ? parseInt(ano, 10) : null,
+        QUANTIDADE_DISPONIVEL: qtd < 0 ? 0 : qtd
+      });
+
+      salvarDados(livros);
+      form.reset();
+      document.getElementById('qtd').value = 1;
+      renderizarTabela();
+      mostrarMensagem('Livro salvo com sucesso!', 'sucesso');
+    });
+
+    function excluirLivro(id) {
+      livros = livros.filter(livro => livro.ID_LIVRO !== id);
+      salvarDados(livros);
+      renderizarTabela();
+      mostrarMensagem('Livro removido!', 'sucesso');
+    }
+
+    renderizarTabela();
+  </script>
+
+</body>
+</html>
