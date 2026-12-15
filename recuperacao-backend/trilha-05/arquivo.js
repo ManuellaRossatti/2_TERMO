@@ -1,3 +1,4 @@
+// 1
 const produto1 = { id: 1, nome: "Parafuso", quantidade: 50, preco: 0.50 };
 const produto2 = { id: 2, nome: "Porca", quantidade: 100, preco: 0.25 };
 const produto3 = { id: 3, nome: "Arruela", quantidade: 80, preco: 0.15 };
