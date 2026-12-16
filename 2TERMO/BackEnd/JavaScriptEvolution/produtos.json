@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "nome": "Presunto",
+    "preco": 15.5,
+    "quantidade": 10
+  },
+  {
+    "id": 2,
+    "nome": "Queijo",
+    "preco": 10,
+    "quantidade": 15
+  },
+  {
+    "id": 3,
+    "nome": "Feijao",
+    "preco": 21.9,
+    "quantidade": 47
+  },
+  {
+    "id": 4,
+    "nome": "Arroz",
+    "preco": 17.99,
+    "quantidade": 28
+  },
+  {
+    "id": 5,
+    "nome": "Berinjela",
+    "preco": 27.9,
+    "quantidade": 27
+  }
+]
