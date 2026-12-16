@@ -22,11 +22,11 @@
 
   <main class="container page-container py-4">
     <section class="card border-0 shadow-sm mb-4">
-      <form id="form-livro" class="card-body" novalidate>
+      <section class="card-body">
         <h2 class="h5 card-title mb-4">Cadastrar Novo Livro</h2>
         <p id="mensagem" class="alert d-none mb-3" role="alert"></p>
 
-        <fieldset class="row g-3 border-0 p-0 mb-3">
+        <section class="row g-3 mb-3">
           <p class="col-md-8 mb-0">
             <label for="titulo" class="form-label">Título *</label>
             <input type="text" class="form-control" id="titulo" name="TITULO" maxlength="150" placeholder="Ex: Dom Casmurro">
@@ -35,9 +35,9 @@
             <label for="autor" class="form-label">Autor *</label>
             <input type="text" class="form-control" id="autor" name="AUTOR" maxlength="120" placeholder="Ex: Machado de Assis">
           </p>
-        </fieldset>
+        </section>
 
-        <fieldset class="row g-3 border-0 p-0">
+        <section class="row g-3">
           <p class="col-md-4 mb-0">
             <label for="isbn" class="form-label">ISBN (13 dígitos) *</label>
             <input type="text" class="form-control" id="isbn" name="ISBN" maxlength="13" placeholder="9788535902778">
@@ -50,20 +50,56 @@
             <label for="qtd" class="form-label">Qtd. Disponível</label>
             <input type="number" class="form-control" id="qtd" name="QUANTIDADE_DISPONIVEL" min="0" value="1">
           </p>
-        </fieldset>
+        </section>
 
         <footer class="d-flex justify-content-end mt-4">
-          <button type="submit" class="btn btn-primary">Salvar Livro</button>
+          <button type="button" class="btn btn-primary">Salvar Livro</button>
         </footer>
-      </form>
+      </section>
     </section>
 
     <section aria-labelledby="titulo-livros">
       <h2 id="titulo-livros" class="h5 mb-3">Livros Cadastrados</h2>
-      <section id="lista-livros" class="row g-3" aria-labelledby="titulo-livros"></section>
+      <section id="lista-livros" class="row g-3" aria-labelledby="titulo-livros">
+        <article class="col-12 col-md-6">
+          <section class="card h-100 border-0 shadow-sm">
+            <section class="card-body d-flex flex-column">
+              <h3 class="h5 card-title">Memórias do Subsolo</h3>
+              <p class="mb-2"><strong>ID:</strong> 1</p>
+              <p class="mb-2"><strong>Autor:</strong> Fiódor Dostoiévski</p>
+              <p class="mb-2"><strong>ISBN:</strong> 9788573261523</p>
+              <p class="mb-2"><strong>Ano:</strong> 1864</p>
+              <footer class="d-flex align-items-center justify-content-between mt-auto pt-3">
+                <span class="text-body-secondary">Disponíveis: 18</span>
+                <button type="button" class="btn btn-danger btn-sm" onclick="excluirLivro(this)">Excluir</button>
+              </footer>
+            </section>
+          </section>
+        </article>
+        <article class="col-12 col-md-6">
+          <section class="card h-100 border-0 shadow-sm">
+            <section class="card-body d-flex flex-column">
+              <h3 class="h5 card-title">Crime e Castigo</h3>
+              <p class="mb-2"><strong>ID:</strong> 2</p>
+              <p class="mb-2"><strong>Autor:</strong> Fiódor Dostoiévski</p>
+              <p class="mb-2"><strong>ISBN:</strong> 9788573266467</p>
+              <p class="mb-2"><strong>Ano:</strong> 1866</p>
+              <footer class="d-flex align-items-center justify-content-between mt-auto pt-3">
+                <span class="text-body-secondary">Disponíveis: 15</span>
+                <button type="button" class="btn btn-danger btn-sm" onclick="excluirLivro(this)">Excluir</button>
+              </footer>
+            </section>
+          </section>
+        </article>
+      </section>
     </section>
   </main>
 
+  <script>
+    function excluirLivro(botao) {
+      botao.closest('article').remove();
+    }
+  </script>
 
 </body>
 </html>
