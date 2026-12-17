@@ -9,31 +9,31 @@
 </head>
 <body>
   <header>
-    <nav class="navbar navbar-expand navbar-dark" aria-label="Navegação principal">
-      <a class="navbar-brand" href="#">Cadastro de Livros</a>
-      <ul class="navbar-nav flex-row gap-2 gap-md-3 ms-auto">
-        <li class="nav-item"><a class="nav-link" href="#">Alunos</a></li>
-        <li class="nav-item"><a class="nav-link active" href="#" aria-current="page">Livros</a></li>
-        <li class="nav-item"><a class="nav-link" href="#">Empréstimos</a></li>
+    <nav class="barraNavegacao" aria-label="Navegação principal">
+      <a class="marcaNavegacao" href="#">Cadastro de Livros</a>
+      <ul class="listaNavegacao">
+        <li class="itemNavegacao"><a class="linkNavegacao" href="#">Alunos</a></li>
+        <li class="itemNavegacao"><a class="linkNavegacao ativo" href="#" aria-current="page">Livros</a></li>
+        <li class="itemNavegacao"><a class="linkNavegacao" href="#">Empréstimos</a></li>
       </ul>
     </nav>
   </header>
 
-  <main class="container page-container">
-    <section class="search-section" aria-labelledby="titulo-pesquisa">
+  <main class="conteinerPrincipal paginaPrincipal">
+    <section class="secaoPesquisa" aria-labelledby="titulo-pesquisa">
       <h1 id="titulo-pesquisa">Pesquise o Livro</h1>
-      <section class="search-controls" role="search">
-        <section class="search-field">
-          <input id="busca-livro" class="search-input" type="search" placeholder="Search" aria-label="Pesquisar livros">
+      <section class="controlesBusca" role="search">
+        <section class="campoBusca">
+          <input id="busca-livro" class="entradaBusca" type="search" placeholder="Search" aria-label="Pesquisar livros">
         </section>
-        <button id="botao-pesquisar" class="btn search-button" type="button">Search</button>
+        <button id="botao-pesquisar" class="botao botaoBusca" type="button">Search</button>
       </section>
     </section>
 
-    <section class="books-section" aria-labelledby="titulo-resultados">
+    <section class="secaoLivros" aria-labelledby="titulo-resultados">
       <h2 id="titulo-resultados">Livros Encontrados</h2>
-      <section class="book-list" aria-label="Livros encontrados">
-        <article class="book-row book-header" aria-hidden="true">
+      <section class="listaLivros" aria-label="Livros encontrados">
+        <article class="linhaLivro cabecalhoLivro" aria-hidden="true">
           <span>Id</span>
           <span>Título</span>
           <span>Autor</span>
@@ -42,17 +42,17 @@
           <span>Disponível</span>
           <span>Ação</span>
         </article>
-        <article class="book-row book-data" aria-label="Livro Dom Casmurro">
+        <article class="linhaLivro dadosLivro" aria-label="Livro Dom Casmurro">
           <span>1</span>
           <span>Dom Casmurro</span>
           <span>Machado de Assis</span>
           <span>9788535902778</span>
           <span>1899</span>
           <span>25</span>
-          <span><button class="btn btn-delete" type="button" onclick="excluirLivro(this)">Delete</button></span>
+          <span><button class="botao botaoExcluir" type="button" onclick="excluirLivro(this)">Delete</button></span>
         </article>
       </section>
-      <p id="sem-resultados" class="no-results" hidden>Nenhum livro encontrado.</p>
+      <p id="sem-resultados" class="semResultados" hidden>Nenhum livro encontrado.</p>
     </section>
   </main>
 </body>

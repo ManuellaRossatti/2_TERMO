@@ -8,45 +8,89 @@ header {
   margin: 0.4rem 0.3rem 0;
 }
 
-.navbar {
+.conteinerPrincipal {
+  width: 100%;
+  margin-right: auto;
+  margin-left: auto;
+  padding-right: 0.75rem;
+  padding-left: 0.75rem;
+}
+
+.botao {
+  display: inline-block;
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+  text-align: center;
+  text-decoration: none;
+  vertical-align: middle;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out;
+}
+
+.barraNavegacao {
+  display: flex;
+  align-items: center;
   min-height: 5.4rem;
   padding: 1rem 2.5rem;
   background-color: #7d461f;
   border-radius: 0 0 0.7rem 0.7rem;
 }
 
-.navbar-brand {
+.marcaNavegacao {
   color: #fff;
   font-size: 1.3rem;
   font-weight: 400;
+  text-decoration: none;
 }
 
-.navbar .nav-link {
+.listaNavegacao {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+  margin: 0 0 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.itemNavegacao {
+  display: list-item;
+}
+
+.linkNavegacao {
+  display: block;
   color: #fff;
+  padding: 0.5rem;
+  text-decoration: none;
 }
 
-.page-container {
+.linkNavegacao.ativo {
+  font-weight: 600;
+}
+
+.paginaPrincipal {
   max-width: 1080px;
   padding-top: 2.2rem;
 }
 
-.search-section h1,
-.books-section h2 {
+.secaoPesquisa h1,
+.secaoLivros h2 {
   font-size: 1.35rem;
   font-weight: 400;
 }
 
-.search-section h1 {
+.secaoPesquisa h1 {
   margin-bottom: 1.1rem;
 }
 
-.search-controls {
+.controlesBusca {
   display: flex;
   gap: 0.5rem;
   align-items: center;
 }
 
-.search-field {
+.campoBusca {
   display: flex;
   flex: 1;
   min-width: 0;
@@ -60,7 +104,7 @@ header {
   box-shadow: inset 0 1px 5px rgba(0, 0, 0, 0.1);
 }
 
-.search-field svg {
+.campoBusca svg {
   width: 1.1rem;
   height: 1.1rem;
   flex: 0 0 auto;
@@ -71,7 +115,7 @@ header {
   stroke-width: 1.8;
 }
 
-.search-input {
+.entradaBusca {
   width: 100%;
   min-width: 0;
   padding: 0.4rem 0;
@@ -80,11 +124,11 @@ header {
   outline: 0;
 }
 
-.search-input:focus {
+.entradaBusca:focus {
   box-shadow: none;
 }
 
-.search-button {
+.botaoBusca {
   min-width: 5.4rem;
   padding: 0.55rem 1rem;
   color: #fff;
@@ -93,25 +137,25 @@ header {
   border-radius: 999px;
 }
 
-.search-button:hover,
-.search-button:focus {
+.botaoBusca:hover,
+.botaoBusca:focus {
   color: #fff;
   background: #986743;
 }
 
-.books-section {
+.secaoLivros {
   margin-top: 1.25rem;
 }
 
-.books-section h2 {
+.secaoLivros h2 {
   margin-bottom: 1rem;
 }
 
-.book-list {
+.listaLivros {
   overflow-x: auto;
 }
 
-.book-row {
+.linhaLivro {
   display: grid;
   min-width: 800px;
   grid-template-columns: 0.55fr 1.2fr 1.25fr 1.25fr 0.8fr 1.2fr 0.9fr;
@@ -120,7 +164,7 @@ header {
   padding: 0.8rem 0.65rem;
 }
 
-.book-header {
+.cabecalhoLivro {
   min-height: 2.4rem;
   padding-top: 0.45rem;
   padding-bottom: 0.45rem;
@@ -129,13 +173,13 @@ header {
   font-size: 0.9rem;
 }
 
-.book-data {
+.dadosLivro {
   min-height: 3.6rem;
   border-bottom: 1px solid #c1c1c1;
   font-size: 0.9rem;
 }
 
-.btn-delete {
+.botaoExcluir {
   padding: 0.25rem 0.6rem;
   color: #fff;
   background: #ff2854;
@@ -143,34 +187,38 @@ header {
   border-radius: 999px;
 }
 
-.btn-delete:hover,
-.btn-delete:focus {
+.botaoExcluir:hover,
+.botaoExcluir:focus {
   color: #fff;
   background: #e51642;
 }
 
-.no-results {
+.semResultados {
   padding: 1rem 0.65rem;
   color: #666;
 }
 
 @media (max-width: 576px) {
-  .navbar {
+  .barraNavegacao {
     min-height: auto;
     padding: 0.8rem 1rem;
   }
 
-  .navbar-brand {
+  .marcaNavegacao {
     font-size: 1.05rem;
   }
 
-  .navbar .nav-link {
+  .listaNavegacao {
+    gap: 0.35rem;
+  }
+
+  .linkNavegacao {
     padding-right: 0.35rem;
     padding-left: 0.35rem;
     font-size: 0.85rem;
   }
 
-  .page-container {
+  .paginaPrincipal {
     padding-top: 1.7rem;
   }
 }
