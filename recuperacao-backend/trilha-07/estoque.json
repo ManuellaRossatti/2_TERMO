@@ -1,0 +1,23 @@
+[
+  {
+    "id": 2,
+    "nome": "Oleo Lubrificante",
+    "categoria": "Lubrificantes",
+    "quantidade": 15,
+    "valorUnitario": 1.6
+  },
+  {
+    "id": 3,
+    "nome": "Fita Isolante",
+    "categoria": "Eletrica",
+    "quantidade": 13,
+    "valorUnitario": 6.5
+  },
+  {
+    "id": 4,
+    "nome": "Correia Dentada",
+    "categoria": "Mecanica",
+    "quantidade": 7,
+    "valorUnitario": 45
+  }
+]
